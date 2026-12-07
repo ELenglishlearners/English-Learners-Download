@@ -1,0 +1,42 @@
+@font-face { font-family: Playfair; src: url(assets/PlayfairDisplay.ttf); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Inter; src: url(assets/Inter-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url(assets/Inter-SemiBold.ttf); font-weight: 600 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --page: #fff;
+  --text: #0f2643;
+  --muted: #4b5f78;
+  --line: #dbe3ed;
+  --link: #0b68da;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0a1a2f; --text: #e6ecf4; --muted: #a9b8ca; --line: #24405f; --link: #7db4f7; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid #eab362; outline-offset: 3px; }
+
+header { background: #0f2643; color: #fff; padding: 24px 0 48px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; text-decoration: none; }
+h1, h2 { font-family: Playfair, Georgia, serif; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(34px, 8vw, 52px); margin: 48px 0 12px; }
+h2 { font-size: 26px; margin: 48px 0 16px; }
+header p { margin: 0 0 28px; font-size: 18px; color: #d3deeb; }
+header .meta { margin: 12px 0 0; font-size: 14px; }
+.button { display: inline-block; padding: 14px 28px; border-radius: 999px; background: #2563eb; color: #fff; font-weight: 600; text-decoration: none; }
+.button[href]:hover { background: #1d4ed8; }
+.button:not([href]) { background: #24405f; }
+
+ol { margin: 0; padding-left: 24px; }
+li { padding: 0 0 16px 6px; color: var(--muted); }
+li::marker { color: var(--text); font-weight: 600; }
+li strong { color: var(--text); }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
+details p { margin: 0 0 16px; color: var(--muted); }
+footer.wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 40px; padding-bottom: 40px; font-size: 14px; }
